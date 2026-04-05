@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus — One Platform, Every World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0a0a0f;--paper:#f5f0e8;--accent:#ff3b3b;--accent2:#3bffa0;
+  --mid:#1a1a2e;--glow:rgba(255,59,59,0.3);
+}
+body{background:var(--ink);color:var(--paper);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* NOISE TEXTURE */
+body::before{content:'';position:fixed;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:1000}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 4rem;position:fixed;top:0;width:100%;z-index:100;backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,240,232,.06)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-0.04em}
+.logo span{color:var(--accent)}
+.nav-btns{display:flex;gap:1rem}
+
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:8rem 2rem 4rem;position:relative}
+.hero-eyebrow{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;opacity:.8}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,7rem);font-weight:800;line-height:.95;letter-spacing:-0.04em;margin-bottom:2rem}
+.hero h1 em{font-style:normal;-webkit-text-stroke:1px var(--paper);color:transparent}
+.hero p{font-size:1.2rem;font-weight:300;opacity:.6;max-width:520px;margin:0 auto 3rem;line-height:1.7}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* FLOATING BADGES */
+.orbit{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.badge{position:absolute;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.5rem 1rem;font-size:.75rem;font-weight:300;letter-spacing:.05em;animation:float 6s ease-in-out infinite}
+.badge:nth-child(1){top:15%;left:8%;animation-delay:0s}
+.badge:nth-child(2){top:20%;right:10%;animation-delay:1s}
+.badge:nth-child(3){bottom:30%;left:5%;animation-delay:2s}
+.badge:nth-child(4){bottom:25%;right:8%;animation-delay:3s}
+.badge:nth-child(5){top:50%;left:3%;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* GRID LINES */
+.grid-lines{position:absolute;inset:0;opacity:.03;background-image:linear-gradient(rgba(245,240,232,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(245,240,232,.5) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:400;cursor:pointer;border:none;transition:all .2s;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--paper)}
+.btn-primary:hover{background:#ff5252;transform:translateY(-1px);box-shadow:0 8px 30px var(--glow)}
+.btn-ghost{background:transparent;color:var(--paper);border:1px solid rgba(245,240,232,.2)}
+.btn-ghost:hover{border-color:rgba(245,240,232,.5);background:rgba(245,240,232,.05)}
+
+/* FEATURES */
+.features{padding:6rem 4rem;max-width:1200px;margin:0 auto}
+.section-label{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.4;margin-bottom:1rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;margin-bottom:4rem;letter-spacing:-0.03em}
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:rgba(245,240,232,.06)}
+.app-card{background:var(--ink);padding:2.5rem;transition:background .3s;cursor:pointer}
+.app-card:hover{background:rgba(245,240,232,.03)}
+.app-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:1.5rem}
+.app-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.app-desc{font-size:.875rem;opacity:.5;line-height:1.6}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(10,10,15,.9);z-index:500;place-items:center;backdrop-filter:blur(20px)}
+.modal.active{display:grid}
+.modal-box{background:#111118;border:1px solid rgba(245,240,232,.08);border-radius:20px;padding:3rem;width:100%;max-width:400px;position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--paper);font-size:1.5rem;cursor:pointer;opacity:.4}
+.modal-close:hover{opacity:1}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:.5rem}
+.modal-sub{font-size:.875rem;opacity:.4;margin-bottom:2rem}
+.tab-row{display:flex;gap:0;margin-bottom:2rem;border-radius:8px;overflow:hidden;border:1px solid rgba(245,240,232,.1)}
+.tab-btn{flex:1;padding:.7rem;background:transparent;border:none;color:var(--paper);font-family:'DM Sans',sans-serif;cursor:pointer;font-size:.9rem;transition:background .2s}
+.tab-btn.active{background:rgba(245,240,232,.08)}
+.input-group{margin-bottom:1.25rem}
+.input-group label{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.4;margin-bottom:.5rem}
+.input-group input{width:100%;background:rgba(245,240,232,.04);border:1px solid rgba(245,240,232,.08);border-radius:8px;padding:.85rem 1rem;color:var(--paper);font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none;transition:border .2s}
+.input-group input:focus{border-color:rgba(245,240,232,.25)}
+.error-msg{color:var(--accent);font-size:.8rem;margin-top:.5rem;display:none}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">NEX<span>US</span></div>
+  <div class="nav-btns">
+    <button class="btn btn-ghost" onclick="openModal('login')">Sign in</button>
+    <button class="btn btn-primary" onclick="openModal('register')">Get started</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="grid-lines"></div>
+  <div class="orbit">
+    <div class="badge">📸 Instagram</div>
+    <div class="badge">🎬 YouTube</div>
+    <div class="badge">💬 WhatsApp</div>
+    <div class="badge">🐦 Twitter/X</div>
+    <div class="badge">👻 Snapchat</div>
+  </div>
+  <div>
+    <p class="hero-eyebrow">The Unified Social Ecosystem</p>
+    <h1>Every platform.<br><em>One</em> login.</h1>
+    <p>Nexus merges the best of Instagram, YouTube, Twitter, WhatsApp, and more into a single, intelligent social ecosystem with real-time everything.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="openModal('register')">Create your account →</button>
+      <button class="btn btn-ghost" onclick="openModal('login')">Sign in</button>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="section-label">Platforms</div>
+  <div class="section-title">Six worlds,<br>one ecosystem</div>
+  <div class="apps-grid">
+    <div class="app-card"><div class="app-icon" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">📸</div><div class="app-name">Instagram</div><div class="app-desc">Visual stories, personalized feed, real-time likes & comments</div></div>
+    <div class="app-card"><div class="app-icon" style="background:#ff0000">🎬</div><div class="app-name">YouTube</div><div class="app-desc">Video uploads, trending algorithm, live comment streams</div></div>
+    <div class="app-card"><div class="app-icon" style="background:#1a1a1a">🐦</div><div class="app-name">Twitter / X</div><div class="app-desc">280-char tweets, hashtag trending, retweets & replies</div></div>
+    <div class="app-card"><div class="app-icon" style="background:#25d366">💬</div><div class="app-name">WhatsApp</div><div class="app-desc">1:1 & group chats, typing indicators, seen status</div></div>
+    <div class="app-card"><div class="app-icon" style="background:#ff6f00">👻</div><div class="app-name">Snapchat</div><div class="app-desc">Ephemeral messages that self-destruct after 30 seconds</div></div>
+    <div class="app-card"><div class="app-icon" style="background:#5865F2">🌐</div><div class="app-name">Nexus Feed</div><div class="app-desc">Cross-platform activity, analytics, trending across all apps</div></div>
+  </div>
+</section>
+
+<!-- Auth Modal -->
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-title">Welcome</div>
+    <div class="modal-sub">Join the unified social ecosystem</div>
+    <div class="tab-row">
+      <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Sign in</button>
+      <button class="tab-btn" id="registerTab" onclick="switchTab('register')">Register</button>
+    </div>
+    <form onsubmit="handleAuth(event)">
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="authUsername" placeholder="your_username" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="authPassword" placeholder="••••••••" required>
+      </div>
+      <div class="error-msg" id="authError"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem" id="authSubmit">Sign in →</button>
+    </form>
+  </div>
+</div>
+
+<script>
+let currentTab = 'login';
+function openModal(tab='login'){document.getElementById('authModal').classList.add('active');switchTab(tab)}
+function closeModal(){document.getElementById('authModal').classList.remove('active')}
+function switchTab(tab){
+  currentTab=tab;
+  document.getElementById('loginTab').classList.toggle('active',tab==='login');
+  document.getElementById('registerTab').classList.toggle('active',tab==='register');
+  document.getElementById('authSubmit').textContent=tab==='login'?'Sign in →':'Create account →';
+}
+document.getElementById('authModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+async function handleAuth(e){
+  e.preventDefault();
+  const username=document.getElementById('authUsername').value;
+  const password=document.getElementById('authPassword').value;
+  const errEl=document.getElementById('authError');
+  errEl.style.display='none';
+  const endpoint=currentTab==='login'?'/api/login':'/api/register';
+  try{
+    const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+    const d=await r.json();
+    if(d.ok){window.location.href='/app'}
+    else{errEl.textContent=d.error||'Something went wrong';errEl.style.display='block'}
+  }catch(err){errEl.textContent='Network error';errEl.style.display='block'}
+}
+</script>
+</body>
+</html>
